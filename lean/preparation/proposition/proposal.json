@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $d\\ge 2$, write $x=(x_1,\\ldots,x_{d+1})\\in\\mathbb R^{d+1}$ and $s(x)=\\sum_{i=1}^{d+1}x_i$.",
+      "id": "dimension-and-coordinates",
+      "lean_fragment": "∀ d : ℕ, 2 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_d &= \\left\\{x:\\forall i,\\ -\\frac{1}{d-1}\\le x_i\\le 1\\right\\}",
+      "id": "positivity-box",
+      "lean_fragment": "{x | ∀ i, -1 / ((d : ℝ) - 1) ≤ x i ∧ x i ≤ 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_d &= \\left\\{x:-\\frac{1}{d-1}\\le s(x),\\quad \\forall j,\\ s(x)\\le 1+dx_j\\right\\}",
+      "id": "complete-positivity",
+      "lean_fragment": "{x | -1 / ((d : ℝ) - 1) ≤ ∑ i, x i ∧ ∀ j, ∑ i, x i ≤ 1 + (d : ℝ) * x j}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "G_d &= C_d\\cap\\{x:\\forall i,\\ x_i\\ge 0\\}",
+      "id": "nonnegative-region",
+      "lean_fragment": "siudzinskaPauliCPRegion d ∩ {x | ∀ i, 0 ≤ x i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E_d &= G_d\\cap\\{x:s(x)\\le 1\\}",
+      "id": "entanglement-breaking-region",
+      "lean_fragment": "siudzinskaPauliGeneratorRegion d ∩ {x | ∑ i, x i ≤ 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a region $A$ let $V_d(A)=(\\sqrt{d-1}/d)^{d+1}\\operatorname{Leb}_{d+1}(A)$, with $\\operatorname{Leb}_{d+1}$ the ordinary Lebesgue measure.",
+      "id": "hilbert-schmidt-weight",
+      "lean_fragment": "(Real.sqrt ((d : ℝ) - 1) / (d : ℝ)) ^ (d + 1) * (volume s).toReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{V_{CP}(d)}{V_P(d)}=\\frac{d}{(d+1)!}",
+      "id": "ratio-cp-to-box",
+      "lean_fragment": "siudzinskaPauliVolume d (siudzinskaPauliCPRegion d) / siudzinskaPauliVolume d (siudzinskaPauliBoxRegion d) =\n        (d : ℝ) / ((d + 1).factorial : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{V_G(d)}{V_{CP}(d)}=\\frac{d^2-1}{d^2}\\left(\\frac{d-1}{d}\\right)^d",
+      "id": "ratio-nonnegative-to-cp",
+      "lean_fragment": "siudzinskaPauliVolume d (siudzinskaPauliGeneratorRegion d) / siudzinskaPauliVolume d (siudzinskaPauliCPRegion d) =\n        (((d : ℝ) ^ 2 - 1) / (d : ℝ) ^ 2) * (((d : ℝ) - 1) / (d : ℝ)) ^ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{V_{EB}(d)}{V_G(d)}=\\frac{1}{d+1}",
+      "id": "ratio-eb-to-nonnegative",
+      "lean_fragment": "siudzinskaPauliVolume d (siudzinskaPauliEBRegion d) / siudzinskaPauliVolume d (siudzinskaPauliGeneratorRegion d) =\n        1 / ((d : ℝ) + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-805ffe66b9bea7d1ae665127ca854781b4e0c9a5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gathers the three conjectured equalities into one universal statement on explicit real coordinate regions equipped with their Hilbert–Schmidt volumes.",
+      "credit": "Katarzyna Siudzińska gave the small-dimension calculations and proposed the general formulas in §4.2 of arXiv:2002.04657v2. TrureTuring supplies a complete proof of the coordinate statement in the pinned GeneralizedPauliVolumeRatios.result.",
+      "motivation": "The three ratios measure successive volume fractions among four regions in the generalized Pauli eigenvalue coordinates. Closed forms describe how the fractions vary with dimension.",
+      "statement": "For each integer $d\\ge 2$, write $x=(x_1,\\ldots,x_{d+1})\\in\\mathbb R^{d+1}$ and $s(x)=\\sum_{i=1}^{d+1}x_i$. Define\n$$\n\\begin{aligned}\nP_d &= \\left\\{x:\\forall i,\\ -\\frac{1}{d-1}\\le x_i\\le 1\\right\\},\\\\\nC_d &= \\left\\{x:-\\frac{1}{d-1}\\le s(x),\\quad \\forall j,\\ s(x)\\le 1+dx_j\\right\\},\\\\\nG_d &= C_d\\cap\\{x:\\forall i,\\ x_i\\ge 0\\},\\\\\nE_d &= G_d\\cap\\{x:s(x)\\le 1\\}.\n\\end{aligned}\n$$\nThese are the box of necessary positivity conditions, the completely positive region, its nonnegative-eigenvalue part, and the entanglement-breaking region within that part in the paper's $N=d+1$ coordinate model, where $N$ is the number of mutually unbiased bases.\n\nFor a region $A$ let $V_d(A)=(\\sqrt{d-1}/d)^{d+1}\\operatorname{Leb}_{d+1}(A)$, with $\\operatorname{Leb}_{d+1}$ the ordinary Lebesgue measure. Write $V_P(d)=V_d(P_d)$, $V_{CP}(d)=V_d(C_d)$, $V_G(d)=V_d(G_d)$, and $V_{EB}(d)=V_d(E_d)$. Prove that all three identities hold for every integer $d\\ge 2$.\n$$\n\\frac{V_{CP}(d)}{V_P(d)}=\\frac{d}{(d+1)!},\\qquad\n\\frac{V_G(d)}{V_{CP}(d)}=\\frac{d^2-1}{d^2}\\left(\\frac{d-1}{d}\\right)^d,\\qquad\n\\frac{V_{EB}(d)}{V_G(d)}=\\frac{1}{d+1}.\n$$",
+      "title": "Siudzińska’s three volume-ratio conjectures for generalized Pauli eigenvalue regions"
+    },
+    "zh": {
+      "contribution": "冻结命题在显式定义的实坐标区域上使用 Hilbert–Schmidt 体积，并把三个猜想等式合取为一个全称命题。",
+      "credit": "Katarzyna Siudzińska 在 arXiv:2002.04657v2 第 4.2 节给出低维计算并提出一般公式。TrureTuring 的固定声明 GeneralizedPauliVolumeRatios.result 提供该实坐标命题的完整证明。",
+      "motivation": "三个体积比衡量广义泡利本征值坐标中四个嵌套区域的逐层体积分数。闭式公式给出这些比例随维数的变化。",
+      "statement": "对每个整数 $d\\ge 2$，记 $x=(x_1,\\ldots,x_{d+1})\\in\\mathbb R^{d+1}$，$s(x)=\\sum_{i=1}^{d+1}x_i$。定义\n$$\n\\begin{aligned}\nP_d &= \\left\\{x:\\forall i,\\ -\\frac{1}{d-1}\\le x_i\\le 1\\right\\},\\\\\nC_d &= \\left\\{x:-\\frac{1}{d-1}\\le s(x),\\quad \\forall j,\\ s(x)\\le 1+dx_j\\right\\},\\\\\nG_d &= C_d\\cap\\{x:\\forall i,\\ x_i\\ge 0\\},\\\\\nE_d &= G_d\\cap\\{x:s(x)\\le 1\\}.\n\\end{aligned}\n$$\n在原文 $N=d+1$ 的坐标模型中，$N$ 是相互无偏基的个数。上述四个集合依次是正性必要条件给出的盒体、完全正区域、其中本征值非负的部分，以及该部分中的纠缠破坏区域。\n\n对区域 $A$，定义 $V_d(A)=(\\sqrt{d-1}/d)^{d+1}\\operatorname{Leb}_{d+1}(A)$，其中 $\\operatorname{Leb}_{d+1}$ 是通常的勒贝格测度。记 $V_P(d)=V_d(P_d)$、$V_{CP}(d)=V_d(C_d)$、$V_G(d)=V_d(G_d)$、$V_{EB}(d)=V_d(E_d)$。证明对每个整数 $d\\ge 2$，下列三个等式均成立。\n$$\n\\frac{V_{CP}(d)}{V_P(d)}=\\frac{d}{(d+1)!},\\qquad\n\\frac{V_G(d)}{V_{CP}(d)}=\\frac{d^2-1}{d^2}\\left(\\frac{d-1}{d}\\right)^d,\\qquad\n\\frac{V_{EB}(d)}{V_G(d)}=\\frac{1}{d+1}.\n$$",
+      "title": "Siudzińska 关于广义泡利本征值区域的三个体积比猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-184518-F0C7-SiudzinskaGeneralizedPauliVolumeRatios",
+  "review_scope": {
+    "boundary_cases": "The lowest allowed dimension d = 2 yields the paper’s three values 1/3, 3/16 and 1/3. All coordinate and sum inequalities are closed at their stated endpoints.",
+    "correspondence": {
+      "conclusion": "The target asserts CP over the normalization box, nonnegative CP over CP, and its entanglement-breaking part over nonnegative CP, in that order and with the three original right-hand sides.",
+      "correspondence": "Under d ≥ 2 the paper’s single bound using its minimum coordinate is equivalent to the family of upper bounds over every j. The frozen coordinate sets are the full unsorted regions whose volumes the paper obtains by summing coordinate orderings.",
+      "definitions": "The box uses Eqs. (20) and (22). Complete positivity uses Eq. (A1). The intersections follow the text accompanying Eqs. (26) and (28). Eq. (14) gives the shared volume density.",
+      "hypotheses": "The calculation uses N = d+1 real eigenvalue coordinates, with an integer dimension d ≥ 2. Every volume in the conjunction uses the same Hilbert–Schmidt density.",
+      "reviewer": "site-review-nWUdlEs_NZ16ebMn7sK63Zin32k4ElumNCvV8o0Zf5g",
+      "scope": "The target concerns the N = d+1 real coordinate model for all d ≥ 2. The paper also discusses N = d through a correspondence of channel parameterizations. Its §4.3 and §5 questions have separate coordinates.",
+      "source_statement": "Siudzińska’s arXiv:2002.04657v2, §4.2, pp. 3–4, conjectures the three formulas after computing dimensions two through five in Eqs. (23), (27) and (29)."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sums, real arithmetic and product Lebesgue measure. The pinned TrureTuring theorem proves the three ratios and uses a simplex-volume library internally.",
+    "domains": "The natural dimension has lower bound two. For each d, Fin (d + 1) → ℝ gives exactly d+1 coordinate slots, and the quotient equalities are in ℝ.",
+    "nonvacuity": "The regions contain the cube with every coordinate strictly between zero and 1/(2(d+1)). Summing the CP upper inequalities over j other than i bounds x_i above by one, and the sum lower bound gives x_i ≥ −1/(d−1). Thus every ratio denominator has positive finite weighted measure.",
+    "preparer": "site-publication-805ffe66b9bea7d1ae665127ca854781b4e0c9a5",
+    "reviewer": "site-review-nWUdlEs_NZ16ebMn7sK63Zin32k4ElumNCvV8o0Zf5g",
+    "source_sha256": "a7a8b2a0be32ac9f9ac6fc4aa9b8b6e49b764971871b6d8b137107d45d6316fc",
+    "target_digest": "25d50e173c72d991f03832f7b52ee393e95293d5218eeae6283fdf47216c1aaf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Katarzyna Siudzińska"
+    ],
+    "locator": "arXiv:2002.04657v2, §4.2, printed and PDF pp. 3–4, Eqs. (23), (27), and (29). The regions and weight are specified by §3 Eq. (14), §4.1 Eqs. (20) and (22), §4.2 Eqs. (26) and (28), and Appendix A Eq. (A1).",
+    "path": "README.md",
+    "prior_credit": "Siudzińska computes the three ratios for dimensions 2 through 5 and conjectures the general formulas in Eqs. (23), (27), and (29). TrureTuring proves their conjunction for the stated real coordinate regions in every integer dimension d ≥ 2 in D5.S3.QuantumChannels.GeneralizedPauliVolumeRatios.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "805ffe66b9bea7d1ae665127ca854781b4e0c9a5",
+    "sha256": "a7a8b2a0be32ac9f9ac6fc4aa9b8b6e49b764971871b6d8b137107d45d6316fc"
+  },
+  "source_digest": "a7a8b2a0be32ac9f9ac6fc4aa9b8b6e49b764971871b6d8b137107d45d6316fc",
+  "sources": {
+    "README.md": {
+      "sha256": "a7a8b2a0be32ac9f9ac6fc4aa9b8b6e49b764971871b6d8b137107d45d6316fc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set\nopen scoped BigOperators ENNReal NNReal\n\ndef siudzinskaPauliBoxRegion (d : ℕ) : Set (Fin (d + 1) → ℝ) :=\n  {x | ∀ i, -1 / ((d : ℝ) - 1) ≤ x i ∧ x i ≤ 1}\n\ndef siudzinskaPauliCPRegion (d : ℕ) : Set (Fin (d + 1) → ℝ) :=\n  {x | -1 / ((d : ℝ) - 1) ≤ ∑ i, x i ∧ ∀ j, ∑ i, x i ≤ 1 + (d : ℝ) * x j}\n\ndef siudzinskaPauliGeneratorRegion (d : ℕ) : Set (Fin (d + 1) → ℝ) :=\n  siudzinskaPauliCPRegion d ∩ {x | ∀ i, 0 ≤ x i}\n\ndef siudzinskaPauliEBRegion (d : ℕ) : Set (Fin (d + 1) → ℝ) :=\n  siudzinskaPauliGeneratorRegion d ∩ {x | ∑ i, x i ≤ 1}\n\nnoncomputable def siudzinskaPauliVolume (d : ℕ) (s : Set (Fin (d + 1) → ℝ)) : ℝ :=\n  (Real.sqrt ((d : ℝ) - 1) / (d : ℝ)) ^ (d + 1) * (volume s).toReal\n/-- The three conjectured ratios in Siudzińska, arXiv:2002.04657v2, §4.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    siudzinskaPauliVolume d (siudzinskaPauliCPRegion d) / siudzinskaPauliVolume d (siudzinskaPauliBoxRegion d) =\n        (d : ℝ) / ((d + 1).factorial : ℝ) ∧\n    siudzinskaPauliVolume d (siudzinskaPauliGeneratorRegion d) / siudzinskaPauliVolume d (siudzinskaPauliCPRegion d) =\n        (((d : ℝ) ^ 2 - 1) / (d : ℝ) ^ 2) * (((d : ℝ) - 1) / (d : ℝ)) ^ d ∧\n    siudzinskaPauliVolume d (siudzinskaPauliEBRegion d) / siudzinskaPauliVolume d (siudzinskaPauliGeneratorRegion d) =\n        1 / ((d : ℝ) + 1)\n",
+    "state": "preparing",
+    "target_digest": "25d50e173c72d991f03832f7b52ee393e95293d5218eeae6283fdf47216c1aaf"
+  },
+  "target_id": "proposition"
+}

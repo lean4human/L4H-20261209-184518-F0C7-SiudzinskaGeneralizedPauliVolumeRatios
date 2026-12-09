@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain begins at d = 2, with three real coordinates. The bound ensures d and d − 1 are positive.",
+      "clause": "dimension-and-coordinates",
+      "conclusion": "Each permitted dimension carries one conjunction of the three real quotient equalities.",
+      "definitions": "The regions use functions from Fin (d + 1) to the reals. Finite summation runs over exactly those coordinate indices.",
+      "dependencies": "The coordinate space, natural numbers and finite sums are provided by Mathlib. The volume definitions share that space.",
+      "hypotheses": "The integer and natural-number descriptions describe identical dimensions under the bound d ≥ 2.",
+      "nonvacuity": "The dimension d = 2 satisfies the antecedent. Each allowed finite coordinate space contains the origin.",
+      "quantifiers": "The same universal dimension quantifier governs all three conjuncts.",
+      "scope_and_credit": "The dimension and coordinates follow the calculation in Siudzińska’s §4.2 and the volume element in §3 Eq. (14). The target uses the N = d+1 coordinate model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included, including −1 and one when d equals two.",
+      "clause": "positivity-box",
+      "conclusion": "Membership in P_d supplies the normalization region whose weighted volume is V_P(d).",
+      "definitions": "The Lean box consists of the product of intervals with lower endpoint −1/(d−1) and upper endpoint one.",
+      "dependencies": "Siudzińska’s Eq. (20) gives the necessary inequalities. Eq. (22) integrates the common weight over their box.",
+      "hypotheses": "For every allowed d, the real number d−1 is positive and both endpoints are well-defined.",
+      "nonvacuity": "The interval strictly contains zero and has positive finite width in every admissible dimension.",
+      "quantifiers": "Every coordinate of the same real vector must satisfy both bounds.",
+      "scope_and_credit": "The manuscript faithfully attributes V_P to Siudzińska’s upper estimate for the positive-map volume, used as a normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closed inequalities include ties between minimum coordinates and equality at either sum bound.",
+      "clause": "complete-positivity",
+      "conclusion": "Both inequalities recover the completely positive coordinate region of generalized Fujiwara–Algoet Eq. (A1).",
+      "definitions": "For d > 0 the smallest upper bound is 1+d times the minimum coordinate, with the additive one outside the product. The minimum is attained on the finite nonempty index set.",
+      "dependencies": "Appendix A Eq. (A1) defines this region, and §4.2 and Appendix B describe recovery of the full unsorted volume from the ordered integration.",
+      "hypotheses": "The lower inequality uses d−1 and the coordinatewise upper bound uses d as a positive real multiplier.",
+      "nonvacuity": "The origin satisfies both inequalities strictly, giving a neighborhood of positive measure in the region.",
+      "quantifiers": "The sum includes all coordinates, with the upper inequality required for each coordinate index j.",
+      "scope_and_credit": "The equivalence captures Siudzińska’s full labeled coordinate region, with arbitrary ordering and the N = d+1 model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coordinates equal to zero are included by the weak inequality. The whole region has positive volume.",
+      "clause": "nonnegative-region",
+      "conclusion": "The volume of the intersection is V_G(d), the numerator in Eq. (27) and denominator in Eq. (29).",
+      "definitions": "The generator region is the completely positive region intersected with the closed nonnegative orthant.",
+      "dependencies": "The source description preceding Eq. (26) imposes nonnegative eigenvalues and pairs them with Appendix A complete positivity.",
+      "hypotheses": "The nonnegativity conditions supplement the complete-positivity inequalities under d ≥ 2.",
+      "nonvacuity": "Vectors with every coordinate strictly between zero and 1/(2(d+1)) have sum less than one half and satisfy the complete-positivity bounds.",
+      "quantifiers": "Every coordinate is nonnegative and all the region conditions use the same dimension d.",
+      "scope_and_credit": "Siudzińska supplies the generator interpretation in §4.2. The target captures the coordinate description that defines the volume.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at sum one and zero coordinates are admitted by the definition.",
+      "clause": "entanglement-breaking-region",
+      "conclusion": "The resulting volume gives the numerator V_EB(d) in the final quotient.",
+      "definitions": "E_d is the intersection of G_d and the closed half-space of points with total coordinate sum at most one.",
+      "dependencies": "The text before §4.2 Eq. (28) gives the sum criterion. Eq. (28) uses ordered coordinates for its integral.",
+      "hypotheses": "The source applies the sum criterion in the nonnegative portion of the N = d+1 model.",
+      "nonvacuity": "All vectors with coordinates strictly between zero and 1/(2(d+1)) lie in this region, giving positive measure.",
+      "quantifiers": "The sum of all d+1 coordinates is bounded for points already in the nonnegative completely positive region.",
+      "scope_and_credit": "The attribution is to Siudzińska’s use of the entanglement-breaking criterion in the nonnegative subclass described in §4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The density is constant across the region and positive at the smallest dimension d = 2.",
+      "clause": "hilbert-schmidt-weight",
+      "conclusion": "This definition realizes the Hilbert–Schmidt volume element from Eq. (14) for the four regions.",
+      "definitions": "Lean applies the positive constant weight to the real value of the product Lebesgue measure on the finite real coordinate space.",
+      "dependencies": "Mathlib supplies the product volume and ENNReal.toReal. The fixed proof’s measure identities give finite positive volumes.",
+      "hypotheses": "The hypothesis d ≥ 2 gives a positive square-root argument and a nonzero d.",
+      "nonvacuity": "The four regions are measurable bounded intersections of closed linear conditions and contain a common open cube of positive measure.",
+      "quantifiers": "At each fixed d the same density applies to every one of the four specified regions.",
+      "scope_and_credit": "Siudzińska derives the volume element in §3 Eq. (14). The Lean definition applies it for N = d+1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 2 the right-hand side equals 1/3, as printed in the paper immediately before Eq. (23).",
+      "clause": "ratio-cp-to-box",
+      "conclusion": "The order of the quotient and the real division of d by (d+1)! match Eq. (23).",
+      "definitions": "The numerator is the weighted volume of C_d and the denominator is the weighted volume of P_d.",
+      "dependencies": "This clause uses the regions from Eqs. (20) and (A1), the normalization in Eq. (22) and the common density from Eq. (14).",
+      "hypotheses": "The common positive weight and d ≥ 2 apply to both volumes in the quotient.",
+      "nonvacuity": "The box has finite positive weighted volume, and the positive integer factorial has a nonzero real cast.",
+      "quantifiers": "The first equality is required for every natural d meeting the common lower bound two.",
+      "scope_and_credit": "Siudzińska conjectures the general ratio in Eq. (23) after computing dimensions two through five. The pinned TrureTuring result proves this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 2 the expression gives 3/16. Zero eigenvalues remain in the defining region.",
+      "clause": "ratio-nonnegative-to-cp",
+      "conclusion": "Eq. (27) has prefactor (d²−1)/d² and multiplies it by ((d−1)/d)^d, with exponent d on the parenthesized quotient.",
+      "definitions": "The quotient compares the weighted volume of G_d to the weighted volume of C_d.",
+      "dependencies": "Appendix A Eq. (A1) and the text accompanying Eq. (26) define the two regions. Eq. (14) supplies the common density.",
+      "hypotheses": "The same density is applied to the two regions. Both arithmetic denominators d and d² are positive.",
+      "nonvacuity": "The denominator is finite because C_d lies within the box, and positive because an open cube lies inside G_d and C_d.",
+      "quantifiers": "The second equality is required for every natural d meeting the common lower bound two.",
+      "scope_and_credit": "Siudzińska’s general formula is Eq. (27). The pinned TrureTuring result proves the equality of the specified coordinate volumes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 2 the expression equals 1/3, matching the value preceding Eq. (29). The boundary with sum one is included.",
+      "clause": "ratio-eb-to-nonnegative",
+      "conclusion": "The fraction V_EB(d)/V_G(d) is exactly the reciprocal of d+1 as conjectured in Eq. (29).",
+      "definitions": "The quotient compares the weighted volume of E_d to the weighted volume of G_d.",
+      "dependencies": "The definitions come from the discussion of Eqs. (26) and (28), and both volumes use the density from Eq. (14).",
+      "hypotheses": "The numerator uses the sum cap within the nonnegative region. The shared hypothesis makes d+1 positive.",
+      "nonvacuity": "The common open cube gives G_d positive volume. As a subset of C_d it has finite volume.",
+      "quantifiers": "The third equality is required for every natural d meeting the common lower bound two.",
+      "scope_and_credit": "Siudzińska conjectures Eq. (29) for the nonnegative subclass in §4.2. The pinned TrureTuring result proves this quotient.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "18a5e576a9eaa45a4cc1c4476e454ed9a3af348f956788179490172002dcd2f1",
+  "repository": "lean4human/L4H-20261209-184518-F0C7-SiudzinskaGeneralizedPauliVolumeRatios",
+  "reviewer_operation": "site-review-nWUdlEs_NZ16ebMn7sK63Zin32k4ElumNCvV8o0Zf5g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the real coordinate domain, all four regions, the common Hilbert–Schmidt density, the dimension condition and each of the three equalities from §4.2. The nine exact README and Target anchors account for these clauses. The scope follows the paper’s N = d+1 calculation and the TrureTuring issue #22754. The same formula bodies and display modes occur in both submitted languages and in the frozen English manuscript. Siudzińska’s separate questions in §4.3 and §5 are outside this conjunction.",
+  "source_digest": "a7a8b2a0be32ac9f9ac6fc4aa9b8b6e49b764971871b6d8b137107d45d6316fc",
+  "target_id": "proposition"
+}
