@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184518-F0C7-SiudzinskaGeneralizedPauliVolumeRatios",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $d\\ge 2$, write $x=(x_1,\\ldots,x_{d+1})\\in\\mathbb R^{d+1}$ and $s(x)=\\sum_{i=1}^{d+1}x_i$. Define\n$$\n\\begin{aligned}\nP_d &= \\left\\{x:\\forall i,\\ -\\frac{1}{d-1}\\le x_i\\le 1\\right\\},\\\\\nC_d &= \\left\\{x:-\\frac{1}{d-1}\\le s(x),\\quad \\forall j,\\ s(x)\\le 1+dx_j\\right\\},\\\\\nG_d &= C_d\\cap\\{x:\\forall i,\\ x_i\\ge 0\\},\\\\\nE_d &= G_d\\cap\\{x:s(x)\\le 1\\}.\n\\end{aligned}\n$$\nThese are the box of necessary positivity conditions, the completely positive region, its nonnegative-eigenvalue part, and the entanglement-breaking region within that part in the paper's $N=d+1$ coordinate model, where $N$ is the number of mutually unbiased bases.\n\nFor a region $A$ let $V_d(A)=(\\sqrt{d-1}/d)^{d+1}\\operatorname{Leb}_{d+1}(A)$, with $\\operatorname{Leb}_{d+1}$ the ordinary Lebesgue measure. Write $V_P(d)=V_d(P_d)$, $V_{CP}(d)=V_d(C_d)$, $V_G(d)=V_d(G_d)$, and $V_{EB}(d)=V_d(E_d)$. Prove that all three identities hold for every integer $d\\ge 2$.\n$$\n\\frac{V_{CP}(d)}{V_P(d)}=\\frac{d}{(d+1)!},\\qquad\n\\frac{V_G(d)}{V_{CP}(d)}=\\frac{d^2-1}{d^2}\\left(\\frac{d-1}{d}\\right)^d,\\qquad\n\\frac{V_{EB}(d)}{V_G(d)}=\\frac{1}{d+1}.\n$$",
+          "title": "Siudzińska’s three volume-ratio conjectures for generalized Pauli eigenvalue regions",
+          "value": "The ratios quantify how much of each eigenvalue region is occupied by the next nested subclass, with the positivity box providing the initial normalization. The formulas express that dependence on dimension in closed form."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 2$，记 $x=(x_1,\\ldots,x_{d+1})\\in\\mathbb R^{d+1}$，$s(x)=\\sum_{i=1}^{d+1}x_i$。定义\n$$\n\\begin{aligned}\nP_d &= \\left\\{x:\\forall i,\\ -\\frac{1}{d-1}\\le x_i\\le 1\\right\\},\\\\\nC_d &= \\left\\{x:-\\frac{1}{d-1}\\le s(x),\\quad \\forall j,\\ s(x)\\le 1+dx_j\\right\\},\\\\\nG_d &= C_d\\cap\\{x:\\forall i,\\ x_i\\ge 0\\},\\\\\nE_d &= G_d\\cap\\{x:s(x)\\le 1\\}.\n\\end{aligned}\n$$\n在原文 $N=d+1$ 的坐标模型中，$N$ 是相互无偏基的个数。上述四个集合依次是正性必要条件给出的盒体、完全正区域、其中本征值非负的部分，以及该部分中的纠缠破坏区域。\n\n对区域 $A$，定义 $V_d(A)=(\\sqrt{d-1}/d)^{d+1}\\operatorname{Leb}_{d+1}(A)$，其中 $\\operatorname{Leb}_{d+1}$ 是通常的勒贝格测度。记 $V_P(d)=V_d(P_d)$、$V_{CP}(d)=V_d(C_d)$、$V_G(d)=V_d(G_d)$、$V_{EB}(d)=V_d(E_d)$。证明对每个整数 $d\\ge 2$，下列三个等式均成立。\n$$\n\\frac{V_{CP}(d)}{V_P(d)}=\\frac{d}{(d+1)!},\\qquad\n\\frac{V_G(d)}{V_{CP}(d)}=\\frac{d^2-1}{d^2}\\left(\\frac{d-1}{d}\\right)^d,\\qquad\n\\frac{V_{EB}(d)}{V_G(d)}=\\frac{1}{d+1}.\n$$",
+          "title": "Siudzińska 关于广义泡利本征值区域的三个体积比猜想",
+          "value": "三个比值量化逐层嵌套的本征值区域所占的体积分数，以正性必要条件给出的盒体作为起始归一化。闭式公式给出这些比例随维数的变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Katarzyna Siudzińska"
+        ],
+        "locator": "arXiv:2002.04657v2, §4.2, printed and PDF pp. 3–4, Eqs. (23), (27), and (29). The regions and weight are specified by §3 Eq. (14), §4.1 Eqs. (20) and (22), §4.2 Eqs. (26) and (28), and Appendix A Eq. (A1).",
+        "path": "README.md",
+        "prior_credit": "Siudzińska computes the three ratios for dimensions 2 through 5 and conjectures the general formulas in Eqs. (23), (27), and (29). TrureTuring proves their conjunction for the stated real coordinate regions in every integer dimension d ≥ 2 in D5.S3.QuantumChannels.GeneralizedPauliVolumeRatios.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "805ffe66b9bea7d1ae665127ca854781b4e0c9a5",
+        "sha256": "a7a8b2a0be32ac9f9ac6fc4aa9b8b6e49b764971871b6d8b137107d45d6316fc"
+      },
+      "state": "preparing",
+      "target_digest": "25d50e173c72d991f03832f7b52ee393e95293d5218eeae6283fdf47216c1aaf"
+    }
+  }
 }
